@@ -50,6 +50,20 @@ const projects = [
     path: "/projects/multi-agent-system",
   },
   {
+    title: "Multi-Agent Website Chatbot",
+    tags: ["LLM Agents", "OpenAI Agents SDK", "Evaluation"],
+    description:
+      "The chat assistant on this site (in progress). A guardrail agent, a router and three specialist agents answer questions about my work from a fixed knowledge base, tested against a 27-case evaluation set.",
+    accent: "#53b374",
+  },
+  {
+    title: "Stock-Return Prediction",
+    tags: ["Machine Learning", "Python", "Finance"],
+    description:
+      "McGill group project (FINE 695) building supervised ML models to predict small and mid-cap stock returns for a long-only strategy.",
+    accent: "#e8c14d",
+  },
+  {
     title: "Reddit Network Analysis",
     tags: ["Social Network Analysis", "Python"],
     description:
@@ -113,7 +127,7 @@ const Projects = (props) => {
                     <motion.div
                       initial={{ opacity: 0, scale: 0 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      whileHover={{ scale: 1.05 }}
+                      whileHover={props.isMobile ? undefined : { scale: 1.04 }}
                       whileTap={{ scale: 0.97 }}
                       transition={{
                         duration: 0.4,
