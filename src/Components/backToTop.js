@@ -2,6 +2,7 @@ import * as React from "react";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import CssBaseline from "@mui/material/CssBaseline";
+import GlobalStyles from "@mui/material/GlobalStyles";
 import useScrollTrigger from "@mui/material/useScrollTrigger";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -37,6 +38,15 @@ export default function BackToTop(props) {
   return (
     <React.Fragment>
       <CssBaseline />
+      {/* CssBaseline paints <body> white (MUI's light default). iOS Safari
+          tints its status bar and bottom toolbar from that color, so keep the
+          page background dark everywhere. */}
+      <GlobalStyles
+        styles={{
+          html: { backgroundColor: "#12141a", colorScheme: "dark" },
+          body: { backgroundColor: "#12141a" },
+        }}
+      />
 
       <Toolbar id="back-to-top-anchor" />
       <Container></Container>

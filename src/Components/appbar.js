@@ -35,7 +35,9 @@ export default function PrimaryAppBar(props) {
           position: "fixed",
           width: "100%",
           margin: "auto",
-          background: "transparent",
+          // A near-solid dark color (not transparent) so iOS Safari tints the
+          // status bar area to match the app bar.
+          background: "rgba(18, 20, 26, 0.85)",
           backdropFilter: "blur(20px)",
           boxShadow: "0 1px 0 rgba(255,255,255,0.08)",
         }}
