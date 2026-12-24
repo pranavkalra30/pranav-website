@@ -9,22 +9,24 @@ import { motion } from "framer-motion";
 
 const jobs = [
   {
-    title: "Data Science Consultant – MMA Capstone Project ",
+    title: "Data Science Consultant (MMA Capstone)",
     company: "Club Piscine",
-    location: "Toronto (Remote)",
+    location: "Toronto, ON (Remote)",
     period: "Sept 2025 – June 2026",
     color: "#09130e",
     accent: "#c82e7b",
     bullets: [
-      "Architected and deployed an end-to-end weekly demand forecasting pipeline using Python, LightGBM, and FastAPI, presenting insights and product demonstrations directly to client stakeholders.",
-      "Implemented Agentic AI-assisted development workflows to accelerate code generation, optimize complex SQL queries, and implement automated data quality testing.",
+      "Worked directly with a retail client's stakeholders to frame their planning needs as a forecasting problem, and delivered a weekly demand forecasting solution covering 27 stores and 11 product divisions.",
+      "Cleaned and validated sales, holiday and weather data in Python and SQL, then built LightGBM models segmented by sales volume, reaching a weighted MAPE of 18.6% on a 26-week holdout versus about 50% for a seasonal naive baseline.",
+      "Used error analysis to cut high-error product groups from 166 to 38, and reported accuracy by division so the client could see where forecasts were most and least reliable.",
+      "Validated results with walk-forward cross-validation, presented recommendations in plain language and wrote documentation for the client. Teammates built the API service and Power BI delivery.",
     ],
     tags: [
       "Python",
-      "Prophet",
-      "Time-Series Forecasting",
-      "FastAPI",
+      "SQL",
       "LightGBM",
+      "Time Series Forecasting",
+      "Walk-Forward Validation",
     ],
   },
   {
@@ -35,22 +37,21 @@ const jobs = [
     color: "#1a3a2a",
     accent: "#53b374",
     bullets: [
-      "Conducted extensive market trend analysis to optimize local pricing strategies.",
-      "Leveraged deep knowledge of Toronto's geography and business trends to increase listing visibility.",
+      "Manage furnished rental properties (30+ day stays) independently, using market trend analysis to set prices and improve listing visibility.",
+      "Keep accurate financial records for the properties.",
     ],
-    tags: ["Market Research", "Analytics", "SEO"],
+    tags: ["Market Research", "Pricing", "Analytics"],
   },
   {
     title: "Software Developer",
     company: "Xpressphone",
-    location: "Toronto, ON",
+    location: "Toronto, ON · Part-time, early-stage startup",
     period: "Mar 2020 – Apr 2022",
     color: "#0d2a45",
     accent: "#4da6e8",
     bullets: [
-      "Built frontend features for the company website in ReactJS, working closely with designers on layout and user experience.",
-      "Helped deploy the company website and supported it through launch.",
-      "Collaborated with stakeholders to ship updates and keep the site consistent and accessible.",
+      "Built the frontend of the company website in ReactJS from the founders' requirements, for a startup that simplifies cell phone plan comparisons.",
+      "Tested and debugged front-end issues and helped deploy the site, using Git throughout.",
     ],
     tags: ["ReactJS", "JavaScript", "Frontend"],
   },
@@ -58,14 +59,14 @@ const jobs = [
     title: "Software Developer",
     company: "Tata Consultancy Services",
     location: "Toronto, ON",
-    period: "Oct 2018 – Nov 2021",
+    period: "Sept 2018 – Nov 2021",
     color: "#2a1a0d",
     accent: "#e8934d",
     bullets: [
-      "Built and maintained secure financial web and mobile applications using ReactJS and TypeScript.",
+      "Built and maintained secure web and mobile banking applications for a major Canadian bank using ReactJS and TypeScript, under enterprise security and governance standards.",
       "Developed reusable components and implemented responsive design aligned with accessibility standards.",
-      "Partnered with backend teams on API integrations.",
-      "Improved UI rendering and load performance through efficient state management and profiling tools.",
+      "Integrated front ends with backend REST APIs in a cross-functional Agile/Scrum team.",
+      "Improved UI rendering and load performance using profiling tools.",
     ],
     tags: ["ReactJS", "TypeScript", "React Native", "Accessibility", "Mobile"],
   },
@@ -97,7 +98,7 @@ const JobCard = ({ job, index }) => {
           mb: 2,
         }}
       >
-        <CardContent sx={{ p: 3 }}>
+        <CardContent sx={{ p: { xs: 2, md: 3 } }}>
           <Box
             sx={{
               display: "flex",
@@ -107,7 +108,7 @@ const JobCard = ({ job, index }) => {
               gap: 1,
             }}
           >
-            <Box>
+            <Box sx={{ textAlign: "left" }}>
               <Typography
                 variant="h6"
                 sx={{ color: "white", fontWeight: 700, lineHeight: 1.3 }}
@@ -192,7 +193,12 @@ const JobCard = ({ job, index }) => {
 
           <Typography
             variant="caption"
-            sx={{ color: "rgba(255,255,255,0.25)", mt: 1, display: "block" }}
+            sx={{
+              color: "rgba(255,255,255,0.45)",
+              mt: 1,
+              display: "block",
+              textAlign: "left",
+            }}
           >
             {expanded ? "▲ Show less" : "▼ Show details"}
           </Typography>
@@ -209,7 +215,7 @@ const WorkExperience = () => {
         sx={{
           backgroundColor: "#151619",
           borderRadius: "20px",
-          padding: "20px 30px 40px",
+          padding: { xs: "20px 12px 32px", md: "20px 30px 40px" },
         }}
       >
         <Typography

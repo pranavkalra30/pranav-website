@@ -25,7 +25,7 @@ const approachPoints = [
   "Segmented the forecasting problem into three LightGBM models tuned to each segment's volume and distribution: a MAE-loss model for the highest-volume division, a Tweedie-loss model (variance power 1.2) for mid-volume divisions, and a Tweedie-loss model (variance power 1.5) for the remaining eight lower-volume divisions.",
   "Engineered features including weather data (integrated via the Open-Meteo API) and division x season interaction terms, then evaluated each feature's effect per division rather than assuming a uniform benefit; interactions that hurt sparse divisions were routed to a historical-mean baseline instead.",
   "Validated with walk-forward cross-validation across 6 seasonal folds to reflect how the model would actually be used, and produced P5/P95 prediction intervals alongside point forecasts so the business could see uncertainty, not just a single number.",
-  "Moved the pipeline from manual SharePoint CSV exports to a direct FastAPI connection feeding Power BI, so forecasts could refresh without a manual hand-off step.",
+  "The team moved delivery from manual SharePoint CSV exports to a FastAPI service feeding Power BI, so forecasts could refresh without a manual hand-off step. Teammates built the API service and Power BI delivery.",
 ];
 
 const resultsData = [
@@ -39,7 +39,7 @@ const errorGroupsData = [
 ];
 
 const resultBullets = [
-  "Reduced weighted MAPE from a 20.8% baseline to 18.6% across all 284 store x division groups.",
+  "Reduced weighted MAPE from a 20.8% baseline to 18.6% across all 284 store x division groups, versus about 50% for a seasonal naive forecast on the 26-week holdout.",
   "Cut the number of high-error groups (forecasts the business couldn't yet trust) from 166 down to 38.",
   "Achieved an R² of 0.944 on held-out folds.",
   "Delivered forecasts with P5/P95 prediction intervals, giving the business a usable uncertainty range instead of a single point estimate.",
@@ -70,7 +70,7 @@ function RetailForecastingPage(props) {
       />
 
       <Typography variant="subtitle1" sx={{ color: "#53b374", fontWeight: 600, mb: 3 }}>
-        Modeler &middot; MMA Capstone for Club Piscine &middot; McGill University
+        Data Science Consultant (MMA Capstone) &middot; Club Piscine &middot; McGill University
       </Typography>
 
       <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, justifyContent: "center", mb: 4 }}>

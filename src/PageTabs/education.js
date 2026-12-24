@@ -26,7 +26,7 @@ const milestones = [
   },
   {
     year: "2018",
-    title: "Frontend and Full-Stack Development",
+    title: "Software Development",
     detail:
       "Software Developer at Tata Consultancy Services and startup, Xpressphone.",
     icon: <LaptopMacIcon />,
@@ -35,7 +35,7 @@ const milestones = [
     year: "2025",
     title: "McGill MMA",
     detail:
-      "Master of Management in Analytics, McGill University. Graduated Sept 2026. cGPA 3.75/4.0.",
+      "Master of Management in Analytics, McGill University (Jan 2025 – Oct 2026). cGPA 3.75/4.0.",
     icon: <AutoAwesomeIcon />,
   },
 ];
@@ -53,7 +53,7 @@ const Education = () => {
         >
           <Typography
             variant="h4"
-            sx={{ color: "white", fontWeight: 700, mb: 1 }}
+            sx={{ color: "white", fontWeight: 700, mb: 4 }}
           >
             My journey into Analytics & Machine Learning
           </Typography>
@@ -64,7 +64,7 @@ const Education = () => {
               flexDirection: { xs: "column", md: "row" },
               alignItems: { xs: "center", md: "stretch" },
               justifyContent: "center",
-              padding: "0 24px",
+              padding: { xs: 0, md: "0 24px" },
             }}
           >
             {milestones.map((milestone, index) => (

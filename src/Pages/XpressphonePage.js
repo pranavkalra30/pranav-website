@@ -11,12 +11,12 @@ import XpressphoneWide from "../Images/XpressphoneWide.png";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
-const tags = ["ReactJS", "JavaScript", "TypeScript", "Frontend"];
+const tags = ["ReactJS", "JavaScript", "Frontend", "Git"];
 
 const bullets = [
-  "Built frontend features for the company website in ReactJS, working closely with designers on layout and user experience.",
-  "Helped deploy the company website and supported it through launch.",
-  "Collaborated with stakeholders to ship updates and keep the site consistent and accessible.",
+  "Joined an early-stage Toronto startup that simplifies cell phone plan comparisons, as a part-time developer.",
+  "Built the frontend of the company website in ReactJS from the founders' requirements.",
+  "Tested and debugged front-end issues and helped deploy the site, using Git throughout.",
 ];
 
 function XpressphonePage(props) {

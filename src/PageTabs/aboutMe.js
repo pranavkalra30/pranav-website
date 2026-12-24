@@ -17,11 +17,11 @@ const skills = [
   "SQL",
   "Machine Learning",
   "Time Series Forecasting",
-  "FastAPI",
+  "LightGBM",
   "Power BI",
+  "OpenAI Agents SDK",
   "ReactJS",
   "TypeScript",
-  "Node.js",
 ];
 
 const AboutMe = () => {
@@ -41,8 +41,8 @@ const AboutMe = () => {
               flexDirection: { xs: "column", md: "row" },
               justifyContent: "space-evenly",
               alignItems: "center",
-              gap: "40px",
-              padding: "20px 40px",
+              gap: { xs: "24px", md: "40px" },
+              padding: { xs: "20px 16px", md: "20px 40px" },
             }}
           >
             <Box sx={{ flex: 1, maxWidth: 480 }}>
@@ -75,16 +75,14 @@ const AboutMe = () => {
                       variant="body1"
                       sx={{ color: "#d0e8ff", lineHeight: 1.8 }}
                     >
-                      Analytical and data-driven professional with a background
-                      in Electrical Engineering and a recent graduate of the
-                      Master of Management in Analytics (MMA) at McGill
-                      University (Sept 2026). Proven experience designing
-                      end-to-end predictive modeling pipelines, engineering
-                      robust SQL/Python data workflows, and performing rigorous
-                      data validation on financial banking systems. Highly adept
-                      at translating complex statistical analyses into
-                      evidence-based business strategies that mitigate risk and
-                      optimize operational performance.
+                      Analytics professional with a Master of Management in
+                      Analytics from McGill University (2026), a Bachelor of
+                      Electrical Engineering, and 3+ years of software
+                      development experience on banking applications. I
+                      delivered a client-facing demand forecasting engagement
+                      from problem framing to documentation, and I enjoy turning
+                      loosely defined business questions into clear,
+                      evidence-based recommendations.
                     </Typography>
                   </CardContent>
                 </Card>

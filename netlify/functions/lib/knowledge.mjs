@@ -3,26 +3,26 @@
 
 export const CAREER = `
 ABOUT PRANAV KALRA
-- Toronto-based analytics and software professional. Completed the Master of Management in Analytics (MMA) at McGill University in September 2026. Holds a Bachelor of Electrical Engineering from Toronto Metropolitan University (2013 to 2017, Dean's List, graduated with distinction).
+- Toronto-based analytics and software professional. Completed the Master of Management in Analytics (MMA) at McGill University in 2026 (program dates Jan 2025 to Oct 2026). Holds a Bachelor of Electrical Engineering from Toronto Metropolitan University (2013 to 2017, Dean's List, graduated with distinction).
 - Looking for entry-level roles in data science, data engineering, machine learning, analytics or software development.
 
 WORK EXPERIENCE
 1) Data Science Consultant, MMA Capstone Project, Club Piscine (Sept 2025 to June 2026, remote, Toronto).
    - Built the client's first weekly demand forecasting system for a Quebec and Ontario pool and spa retailer, using Python, SQL and LightGBM.
    - Covered 27 stores and 11 product divisions (284 store-division series).
-   - Served forecasts through a FastAPI endpoint into Power BI, replacing manual CSV exports.
+   - Forecasts reach Power BI through a FastAPI service, replacing manual CSV exports. Teammates built the API service and the Power BI delivery; Pranav focused on the data and the models.
    - Presented results and demos to client stakeholders.
 2) Independent Property Portfolio Manager, self-employed (Feb 2022 to present, Toronto).
-   - Runs a short-term rental business, using market trend analysis to optimize pricing and listing visibility.
+   - Manages furnished rental properties (30+ day stays), using market trend analysis to set prices and improve listing visibility.
 3) Software Developer, Xpressphone (Mar 2020 to Apr 2022, Toronto).
    - Built the frontend of the company website in ReactJS and helped deploy it.
-4) Software Developer, Tata Consultancy Services (Oct 2018 to Nov 2021, Toronto).
+4) Software Developer, Tata Consultancy Services (Sept 2018 to Nov 2021, Toronto).
    - Built secure financial web and mobile applications with ReactJS and TypeScript.
    - Worked with backend teams on API integrations in an Agile/Scrum team using JIRA.
 5) Customer Service Agent, Air Canada (summer 2018, Toronto Pearson Airport): helped passengers with check-in and rebooking.
 
 EDUCATION
-- Master of Management in Analytics, McGill University (Jan 2025 to Sept 2026). $10,000 Entrance Scholarship. Courses included Time Series Forecasting, Building Agentic AI Systems, LLM/GenAI and network analytics.
+- Master of Management in Analytics, McGill University (Jan 2025 to Oct 2026). $10,000 Entrance Scholarship. Courses included Time Series Forecasting, Building Agentic AI Systems, LLM/GenAI and network analytics.
 - Bachelor of Electrical Engineering, Toronto Metropolitan University (Sept 2013 to Aug 2017). Dean's List.
 
 SKILLS (things Pranav has actually used)
@@ -42,7 +42,7 @@ PROJECTS
 - Split the problem into three LightGBM models by sales volume: an MAE-loss model for the highest-volume division, a Tweedie-loss model (variance power 1.2) for mid-volume divisions, and a Tweedie-loss model (variance power 1.5) for the eight low-volume divisions.
 - Features: seasonality (Fourier terms), calendar and holiday effects, lag and rolling sales features, and weather from the Open-Meteo API.
 - Validation: held out the last 26 weeks, plus walk-forward cross-validation. Weighted MAPE of 18.6% and R-squared of 0.944 on the holdout, compared with about 50% for seasonal naive and 48% for a 4-week moving average, and 21% for a single global XGBoost model.
-- Produced P5/P95 prediction intervals. Forecasts are served through a FastAPI endpoint that Power BI reads.
+- Produced P5/P95 prediction intervals. Forecasts are served through a FastAPI endpoint that Power BI reads (built by teammates).
 - Page on the site: /projects/retail-demand-forecasting
 
 2) ShopNova multi-agent customer service system (McGill, Building Agentic AI Systems)

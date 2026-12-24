@@ -30,7 +30,6 @@ export default function ProjectCard(props) {
         cursor: onClick ? "pointer" : "default",
         transition: "transform 0.2s ease, box-shadow 0.2s ease",
         "&:hover": {
-          transform: "translateY(-6px)",
           boxShadow: `0 12px 24px ${accent}40`,
         },
       }}
@@ -49,7 +48,15 @@ export default function ProjectCard(props) {
         <Typography gutterBottom variant="h5" component="div" color="white">
           {title}
         </Typography>
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mb: 1.5 }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            gap: 1,
+            mb: 1.5,
+          }}
+        >
           {tags.map((tag) => (
             <Chip
               key={tag}

@@ -43,16 +43,19 @@ export default function BackToTop(props) {
       <ScrollTop {...props}>
         <Fab
           aria-label="scroll back to top"
-          variant="extended"
+          variant={props.isMobile ? "circular" : "extended"}
+          size={props.isMobile ? "medium" : "large"}
           sx={{
             backgroundColor: "rgb(255 255 255 / 0.5)",
             backdropFilter: "blur(5px)",
           }}
         >
-          <KeyboardArrowUpIcon sx={{ mr: 1 }} />
-          <Typography sx={{ textTransform: "none" }}>
-            Back to the top
-          </Typography>
+          <KeyboardArrowUpIcon sx={{ mr: props.isMobile ? 0 : 1 }} />
+          {!props.isMobile && (
+            <Typography sx={{ textTransform: "none" }}>
+              Back to the top
+            </Typography>
+          )}
         </Fab>
       </ScrollTop>
     </React.Fragment>
