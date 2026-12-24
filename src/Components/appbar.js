@@ -25,6 +25,19 @@ const NavButton = styled(Button)({
   transition: "all 0.2s",
 });
 
+// iPhone Safari 27+ draws its own blur behind the clock when no bar is pinned
+// to the very top of the page. Moving the app bar down below the status bar
+// lets that blur show. Older iOS versions would show the page unblurred
+// behind the clock instead, so they keep the bar at the top.
+// This relies on undocumented Safari behavior and may need revisiting.
+const isIOSSafari27Plus = (() => {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  if (!/iP(hone|od)/.test(ua)) return false;
+  const match = ua.match(/Version\/(\d+)/);
+  return Boolean(match && Number(match[1]) >= 27);
+})();
+
 export default function PrimaryAppBar(props) {
   const navigate = useNavigate();
 
@@ -33,6 +46,7 @@ export default function PrimaryAppBar(props) {
       <AppBar
         sx={{
           position: "fixed",
+          top: isIOSSafari27Plus ? "env(safe-area-inset-top)" : 0,
           width: "100%",
           margin: "auto",
           // A near-solid dark color (not transparent) so iOS Safari tints the
